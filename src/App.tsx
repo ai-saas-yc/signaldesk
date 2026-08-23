@@ -13,7 +13,6 @@ const logos = ['Arcade', 'Basecase', 'Northstar', 'Loomly', 'Tandem']
 function App() {
   const [health, setHealth] = useState<Health | null>(null)
   const [menu, setMenu] = useState(false)
-  const [brief, setBrief] = useState(false)
   const api = useMemo(() => import.meta.env.VITE_API_URL || '', [])
 
   useEffect(() => {
@@ -25,8 +24,8 @@ function App() {
     <main>
       <nav className="nav shell">
         <a className="brand" href="#top" aria-label="SignalDesk home"><span className="mark"><i /><i /><i /></span>signaldesk</a>
-        <button className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? 'Close' : 'Menu'}</button>
-        <div className={menu ? 'navlinks open' : 'navlinks'}>
+        <button className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu" aria-expanded={menu} aria-controls="primary-navigation">{menu ? 'Close' : 'Menu'}</button>
+        <div className={menu ? 'navlinks open' : 'navlinks'} id="primary-navigation">
           <a href="#product">Product</a><a href="#how">How it works</a><a href="#founder">Company</a>
           <a className="login" href="#demo">Sign in</a><a className="navcta" href="#demo">Book a demo <span>↗</span></a>
         </div>
@@ -57,7 +56,7 @@ function App() {
             <div className="dashfilters"><button className="selected">All signals <b>24</b></button><button>Trending</button><button>Revenue risk</button><button className="filter">⌘ Filter</button></div>
             <div className="summary"><div><small>THIS WEEK</small><b>187</b><span>conversations analyzed</span></div><div><small>TOP OPPORTUNITY</small><b>$420k</b><span>pipeline tied to requests</span></div><div><small>TIME SAVED</small><b>26h</b><span>of manual synthesis</span></div></div>
             <div className="signal-title"><h3>Signals gaining momentum</h3><span>Updated just now</span></div>
-            <div className="signal-list">{signals.map((s, i) => <article key={s.title}><div className={'source ' + s.color}>{s.source.slice(0, 1)}</div><div className="signal-copy"><div><b>{s.title}</b><span className={'trend ' + s.color}>{s.delta}</span></div><p>{s.detail}</p><small>{s.source} · {3 + i * 4} sources · Today</small></div><button>→</button></article>)}</div>
+            <div className="signal-list">{signals.map((s, i) => <article key={s.title}><div className={'source ' + s.color}>{s.source.slice(0, 1)}</div><div className="signal-copy"><div><b>{s.title}</b><span className={'trend ' + s.color}>{s.delta}</span></div><p>{s.detail}</p><small>{s.source} · {3 + i * 4} sources · Today</small></div><button type="button" aria-label={`View ${s.title} signal`}>→</button></article>)}</div>
           </div>
         </div>
       </section>
@@ -77,10 +76,10 @@ function App() {
 
       <section className="founder shell" id="founder">
         <div className="portrait"><div className="portrait-bg" /><div className="portrait-avatar">A</div><span>YC S26</span></div>
-        <div><div className="section-kicker">BUILT BY PRODUCT PEOPLE</div><h2>Meet Ally.</h2><p>Ally Chen is the cofounder and CEO of SignalDesk. Before starting the company, she led product at two fast-growing SaaS teams and spent too many Fridays manually tagging customer feedback.</p><p>SignalDesk is the tool she wished every team had: fast, opinionated, and grounded in what customers actually say.</p><div className="founder-links"><a href="https://github.com/qa-runner2-star">GitHub ↗</a><a href="mailto:qa-runner2@ara.so">Email ↗</a></div></div>
+        <div><div className="section-kicker">BUILT BY PRODUCT PEOPLE</div><h2>Meet Ally.</h2><p>Ally Chen is the cofounder and CEO of SignalDesk. Before starting the company, she led product at two fast-growing SaaS teams and spent too many Fridays manually tagging customer feedback.</p><p>SignalDesk is the tool she wished every team had: fast, opinionated, and grounded in what customers actually say.</p><div className="founder-links"><a href="https://github.com/qa-runner2-star">GitHub ↗</a><a href="mailto:qa-runner2@ara.so">Email ↗</a></div><aside className="team-credit" aria-label="SignalDesk cofounder"><div className="credit-avatar" aria-hidden="true">S</div><div><small>COFOUNDER</small><b>Sal</b><p>Product and engineering, turning customer signal into what ships next.</p></div><a href="https://github.com/qa-runner3-web" aria-label="Sal on GitHub">GitHub ↗</a></aside></div>
       </section>
 
-      <section className="cta" id="demo"><div className="shell"><div className="yc-badge">Y</div><h2>Your roadmap is already<br />in your conversations.</h2><p>See the signal in under 30 minutes.</p><button onClick={() => setBrief(!brief)}>{brief ? 'Demo request received' : 'Book a founder demo'} <span>↗</span></button>{brief && <small>Ally will follow up from qa-runner2@ara.so.</small>}</div></section>
+      <section className="cta" id="demo"><div className="shell"><div className="yc-badge">Y</div><h2>Your roadmap is already<br />in your conversations.</h2><p>See the signal in under 30 minutes.</p><a className="demo-link" href="mailto:qa-runner2@ara.so?subject=SignalDesk%20founder%20demo">Book a founder demo <span aria-hidden="true">↗</span></a><small>Opens your email to reach the founding team directly.</small></div></section>
 
       <footer className="shell"><a className="brand"><span className="mark"><i /><i /><i /></span>signaldesk</a><p>Customer intelligence that ships.</p><div><a href="#product">Product</a><a href="#founder">Company</a><a href="https://github.com/ai-saas-yc">GitHub</a></div><small>© 2026 SignalDesk, Inc. San Francisco, CA</small></footer>
     </main>
