@@ -13,11 +13,23 @@ const logos = ['Arcade', 'Basecase', 'Northstar', 'Loomly', 'Tandem']
 function App() {
   const [health, setHealth] = useState<Health | null>(null)
   const [menu, setMenu] = useState(false)
-  const api = useMemo(() => import.meta.env.VITE_API_URL || '', [])
+  const api = useMemo(() => (import.meta.env.VITE_API_URL || '').replace(/\/$/, ''), [])
 
   useEffect(() => {
     if (!api) return
-    fetch(api + '/health').then((r) => r.json()).then(setHealth).catch(() => setHealth(null))
+
+    const controller = new AbortController()
+    fetch(`${api}/health`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Health check failed: ${response.status}`)
+        return response.json() as Promise<Health>
+      })
+      .then(setHealth)
+      .catch((error: unknown) => {
+        if ((error as DOMException).name !== 'AbortError') setHealth(null)
+      })
+
+    return () => controller.abort()
   }, [api])
 
   return (
